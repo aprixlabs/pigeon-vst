@@ -1,0 +1,47 @@
+name: Build & Validate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux-vst3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build pkg-config git \
+            libx11-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev \
+            libxcb-xkb-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libwayland-dev wayland-protocols libglib2.0-dev \
+            libcairo2-dev libpango1.0-dev libfreetype-dev libfontconfig1-dev libexpat1-dev
+
+      - name: Cache VST3 SDK FetchContent
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: vst3sdk-v3.8.1_build_84-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Configure
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build & Run VST3 Validator
+        run: cmake --build build --config Release -j"$(nproc)" --target pigeon_input pigeon_output
+
+      - name: Package VST3 bundles
+        run: |
+          mkdir -p dist
+          tar -C build/VST3/Release -czf dist/pigeon-vst-linux-x86_64.tar.gz "Pigeon Input.vst3" "Pigeon Output.vst3"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pigeon-vst-linux-x86_64
+          path: dist/pigeon-vst-linux-x86_64.tar.gz

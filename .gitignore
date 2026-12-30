@@ -1,0 +1,19 @@
+# Build artifacts & CMake
+build/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+compile_commands.json
+*.vst3/
+
+# Local SDKs, references & tooling
+.external/
+.references/
+.claude/
+
+# Editor / IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~
