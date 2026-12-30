@@ -1,5 +1,6 @@
 # Build artifacts & CMake
 build/
+dist/
 out/
 cmake-build-*/
 CMakeUserPresets.json
