@@ -1,5 +1,10 @@
 # Pigeon
 
+[![Build & Release](https://github.com/aprixlabs/pigeon-vst/actions/workflows/build.yml/badge.svg)](https://github.com/aprixlabs/pigeon-vst/actions/workflows/build.yml)
+[![Latest Release](https://img.shields.io/github/v/release/aprixlabs/pigeon-vst)](https://github.com/aprixlabs/pigeon-vst/releases)
+[![Downloads](https://img.shields.io/github/downloads/aprixlabs/pigeon-vst/total?color=brightgreen&label=Downloads)](https://github.com/aprixlabs/pigeon-vst/releases)
+[![License](https://img.shields.io/github/license/aprixlabs/pigeon-vst)](https://github.com/aprixlabs/pigeon-vst/blob/main/LICENSE)
+
 **Network audio for NDI® on Linux.** Native Linux VST3 plugins that move audio between your DAW and your network.
 
 > Pigeon is an unofficial, independent project. It is not affiliated with, sponsored by, or endorsed by Vizrt NDI AB.
@@ -10,6 +15,10 @@
 | --- | --- | --- | --- |
 | **Pigeon Input** | `Pigeon Input.vst3` | `Fx\|Network` | Receives up to 16 channels of audio from an NDI source into your DAW |
 | **Pigeon Output** | `Pigeon Output.vst3` | `Fx\|Network` | Sends up to 16 channels of audio from your DAW to the network as an NDI source |
+
+| Pigeon Input | Pigeon Output |
+| :---: | :---: |
+| ![Pigeon Input](docs/screenshots/pigeon-input.png) | ![Pigeon Output](docs/screenshots/pigeon-output.png) |
 
 ## Requirements
 
